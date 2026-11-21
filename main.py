@@ -1,5 +1,6 @@
+import numpy
 import numpy as np
-from helpers import train, dump_json
+from helpers import train, dump_json, load_json
 
 """
 y = (w1 * hours) + b
@@ -38,15 +39,17 @@ iter = 0
 learning_rate = 0.01
 
 X = np.array([
-    [2.0, 88.0],
+    [2.0, 89.0],
     [5.0, 98.0],
     [3.5, 96.5]
 ])
+old_X = np.array([])
 
-
-
+w, b, old_X = load_json("weights.json")
 # fun stuff
-w, b = train(10000, X, learning_rate)
+if not numpy.array_equal(old_X, X):
+    print("TRAINING...")
+    w, b = train(10000, X, learning_rate)
 
 hours_studied = int(input("for how many hours did you study "))
 

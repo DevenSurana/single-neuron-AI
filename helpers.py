@@ -38,8 +38,12 @@ def dump_json(file, data, w, b):
         return 0
 
 
-X = np.array([
-    [2.0, 88.0],
-    [5.0, 98.0],
-    [3.5, 96.5]
-])
+def load_json(file):
+    with open(file, "r") as f:
+        loaded = json.load(f)
+
+    w = float(loaded["linear"]["w"])
+    b = float(loaded["linear"]["b"])
+    matrix = np.array(loaded["matrix"])
+
+    return w, b, matrix
