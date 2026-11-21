@@ -37,10 +37,9 @@ iter = 0
 learning_rate = 0.01
 
 X = np.array([
-    #hours studied, score
-    [2.0, 98.0], # test 1
-    [5.0, 92.0], # test 2
-    [3.5, 96.5] # etc.
+    [2.0, 98.0],
+    [5.0, 92.0],
+    [3.5, 96.5]
 ])
 
 es = []
